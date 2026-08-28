@@ -1,0 +1,20 @@
+name: skill-check
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: SKILL.md frontmatter name must be lowercase
+        run: |
+          name=$(sed -n 's/^name:[[:space:]]*//p' SKILL.md | head -1)
+          echo "skill name: '$name'"
+          if ! echo "$name" | grep -Eq '^[a-z0-9]+(-[a-z0-9]+)*$'; then
+            echo "::error::SKILL.md name must match ^[a-z0-9]+(-[a-z0-9]+)*$ (DSH ignores non-lowercase skill names) — got: $name"
+            exit 1
+          fi
+
+      - name: Bash syntax check (files/gen-ssh-key.sh)
+        run: bash -n files/gen-ssh-key.sh
