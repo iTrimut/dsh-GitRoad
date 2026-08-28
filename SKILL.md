@@ -1,5 +1,5 @@
 ---
-name: dsh-GitRoad
+name: dsh-gitroad
 description: 让普通用户一步步把 Obsidian 笔记库与 GitHub 仓库关联，实现多设备自动同步（Obsidian Git 插件 + SSH over 443）。当用户想把 Obsidian 笔记同步/备份到 GitHub、配置 Git 同步、关联 GitHub Desktop、或遇到 "Git is not ready"、SSH 连不上、22 端口被墙、GitHub Desktop 不显示等报错时使用。包含从零到自动同步的完整安装流程、验证清单与实战踩坑排查表，全部步骤经真实环境验证。
 ---
 

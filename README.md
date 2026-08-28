@@ -31,6 +31,22 @@ Obsidian 用户，笔记不想只待在一台电脑上，又不想买 Obsidian �
 - `SKILL.md` —— 完整安装指南：从建仓库到自动同步，9 步全流程，含验证清单和 12 条坑的排查表
 - `files/gen-ssh-key.sh` —— 一键生成无密码 SSH key 的脚本（绕开 Windows PowerShell 的一个大坑，详见下文）
 
+## 怎么把技能装进 DSH
+
+```sh
+# 1. 获取仓库（国内直连 HTTPS 常被墙，推荐 git+ssh 走 SSH over 443，或网页下载 zip）
+git clone git@github.com:iTrimut/dsh-GitRoad.git
+
+# 2. 拷到 DSH 技能目录（$DSH_HOME 默认 ~/.dsh，可被 DSH_HOME 覆盖）
+#    注意：SKILL.md 和 files/ 要一起拷（技能第 5 步依赖 files/gen-ssh-key.sh）
+mkdir -p "$HOME/.dsh/skills/dsh-gitroad"
+cp dsh-GitRoad/SKILL.md dsh-GitRoad/files "$HOME/.dsh/skills/dsh-gitroad/" -r
+
+# 3. 重启 dsh web 后，对 DSH 说"帮我同步 Obsidian 笔记"即会加载本技能
+```
+
+> 技能目录名必须与 SKILL.md 的 `name` 字段一致（`dsh-gitroad`，全小写），否则会被 DSH 忽略。
+
 ## 快速开始（9 步地图）
 
 1. **建 GitHub 私有仓库**（2 分钟）—— 网页点几下，别勾任何初始化选项
